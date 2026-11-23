@@ -1272,6 +1272,7 @@
             color: var(--text);
             line-height: 1.6;
             position: relative;
+            white-space: pre-wrap;
         }
 
         .cita-item:last-child {
@@ -2821,6 +2822,7 @@
             color: var(--text);
             line-height: 1.6;
             position: relative;
+            white-space: pre-wrap;
         }
 
         .leyendo-notas-content .cita-item:last-child {
@@ -3080,7 +3082,7 @@
                 <button class="btn-icon" id="importBtn">Importar</button>
                 <input type="file" id="importFile" accept=".json" style="display: none;">
                 <button class="btn-icon" id="resetBtn" title="Recargar datos desde el servidor">Resetear</button>
-                <button class="btn-icon" id="updateAppBtn" title="Forzar actualización de la app">Actualizar (v3.57)</button>
+                <button class="btn-icon" id="updateAppBtn" title="Forzar actualización de la app">Actualizar (v3.58)</button>
             </div>
         </div>
     </nav>
@@ -3109,7 +3111,7 @@
     <div class="modal-overlay" id="citaRapidaOverlay">
         <div class="cita-rapida-modal" id="citaRapidaModal">
             <h3>💡 Añadir nota</h3>
-            <textarea id="nuevaCita" placeholder="Escribe la nota..."></textarea>
+            <textarea id="nuevaCita" placeholder="Escribe la nota...&#10;Usa Enter para versos.&#10;Las notas se separan con ---."></textarea>
             <div class="cita-rapida-actions">
                 <button class="btn-icon" onclick="cerrarCitaRapida()">Cancelar</button>
                 <button class="btn-icon primary" onclick="guardarCitaRapida()">Guardar</button>
@@ -3121,7 +3123,7 @@
     <div class="modal-overlay" id="editarNotasOverlay">
         <div class="cita-rapida-modal editar-notas" id="editarNotasModal">
             <h3>✏️ Editar notas</h3>
-            <textarea id="editarNotasTexto" placeholder="Notas o fragmentos memorables...&#10;&#10;Separa cada nota con una línea en blanco."></textarea>
+            <textarea id="editarNotasTexto" placeholder="Notas o fragmentos memorables...&#10;&#10;Separa cada nota con ---&#10;Dentro de una nota, usa Enter para versos."></textarea>
             <div class="cita-rapida-actions">
                 <button class="btn-icon" onclick="cerrarEditarNotas()">Cancelar</button>
                 <button class="btn-icon primary" onclick="guardarEditarNotas()">Guardar</button>
@@ -3329,7 +3331,7 @@
                 </div>
                 <div class="form-group">
                     <label for="citas">Notas favoritas (opcional)</label>
-                    <textarea id="citas" placeholder="Notas o fragmentos memorables del libro...&#10;&#10;Separa cada nota con una línea en blanco." rows="4"></textarea>
+                    <textarea id="citas" placeholder="Notas o fragmentos memorables del libro...&#10;&#10;Separa cada nota con ---&#10;Dentro de una nota, usa Enter para versos." rows="4"></textarea>
                 </div>
                 <div class="form-group">
                     <label for="portadaArchivo">Portada (opcional)</label>
@@ -4520,12 +4522,31 @@
             toggleBtn.classList.toggle('active', open);
         }
 
+        // Split notes by "---". Legacy blank-line notes still work; poems with verses stay together.
+        function splitCitas(citasText) {
+            if (!citasText) return [];
+            const text = String(citasText).trim();
+            if (!text) return [];
+            if (/(?:^|\n)\s*---\s*(?:\n|$)/.test(text)) {
+                return text.split(/\n\s*---\s*\n/).map(c => c.trim()).filter(Boolean);
+            }
+            const blankParts = text.split(/\n\s*\n/).map(c => c.trim()).filter(Boolean);
+            if (blankParts.length <= 1) return blankParts;
+            // Si algún bloque ya trae saltos internos (poema/estrofas), no partir por línea en blanco.
+            if (blankParts.some(p => p.includes('\n'))) return [text];
+            // Formato antiguo: notas cortas separadas por línea en blanco.
+            return blankParts;
+        }
+
         // Format citas as individual quote blocks
         function formatCitas(citasText) {
-            if (!citasText) return '';
-            return citasText.split(/\n\s*\n/).filter(c => c.trim()).map(cita => 
-                `<blockquote class="cita-item">"${cita.trim()}"</blockquote>`
+            return splitCitas(citasText).map(cita =>
+                `<blockquote class="cita-item">${textoHtml(cita)}</blockquote>`
             ).join('');
+        }
+
+        function normalizarCitasParaUnir(citasText) {
+            return splitCitas(citasText).join('\n\n---\n\n');
         }
 
         function textoHtml(valor) {
@@ -6481,8 +6502,8 @@
                 return;
             }
             
-            if (libro.citas) {
-                libro.citas += '\n\n' + nuevaCita;
+            if (libro.citas && libro.citas.trim()) {
+                libro.citas = normalizarCitasParaUnir(libro.citas) + '\n\n---\n\n' + nuevaCita;
             } else {
                 libro.citas = nuevaCita;
             }
