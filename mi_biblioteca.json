@@ -1157,15 +1157,6 @@
       "categoria_secundaria": "Psicológica"
     },
     {
-      "titulo": "COÑOS",
-      "autor": "JUAN MANUEL DE PRADA",
-      "sinopsis": "Para quienes aún entienden que la literatura y la diversión no deben andar reñidas ha escrito Juan Manuel de Prada este libro, una pieza insólita en el panorama editorial de nuestro país que, sin duda, promoverá adhesiones feroces y exabruptos no menos feroces. Entre la narración lírica y el poema en prosa, entre el disparate y la delicadeza, entre la escritura automática y la orfebrería del idioma, coños constituye un homenaje a la mujer y a la literatura, que aspira a la celebración episódica del cuerpo femenino, a la divinización obsesiva de las mujeres a través de las palabras, y muestra al lector que la diversidad es sólo un camino hacia la unidad íntima de la mujer. Burlándose de los géneros, entremezclando lúdicamente el fragmento lírico con las memorias apócrifas, la prosa de estirpe clásica con un humor tributario de las vanguardias, Juan Manuel de Prada nos sirve, en un estilo propio, millonario de metáforas, un libro que podría adscribirse a un género nuevo o excluirse de toda adscripción.",
-      "paginas": 125,
-      "editorial": "Valdemar",
-      "categoria_principal": "Relatos",
-      "categoria_secundaria": "Erotismo"
-    },
-    {
       "titulo": "MANTECA COLORÁ",
       "autor": "MONTERO GLEZ",
       "sinopsis": "Por si no lo he dicho antes, estamos hablando de Conil de la Frontera, un pueblo marinero situado en la región más antigua y más ofendida de occidente: la costa gaditana. El pueblo no es muy grande y visto de lejos, se asemeja a un brochazo blanco sobre la playa je llaman de los Bateles. Sin embargo, a la noche, recién encendidas las casas, guarda cierto parecido con un belén navideño de los tiempos de Augusto, no haciendo falta que ea época de villancicos para que el milagro acontezca Ocurre en todas las épocas del año, incluso en las de verano, con sus noches de brisa agradable y sardinita a la plancha, siendo en tan candente estación cuando el Nacimiento puede verse al completo. No faltan ni las luces de mentiras ni las estrellas de purpurina, ni tampoco los camellos ni sus tabernas brillando a lo lejos. Una de estas tabernas lleva por nombre la Gigantilla y tiene un cartel a la entrada donde pone: Especialidad en Caracoles y Carne Mechada. Y aquí nos vamos a parar, pues es donde la Sole trabaja. Abre una vez pasada la calor, a eso de las seis de la tarde. Y echa los cierres después del último cliente, que suele ser a las mil y gallo.",
@@ -1181,6 +1172,15 @@
       "paginas": 713,
       "categoria_principal": "Novela",
       "categoria_secundaria": ""
+    },
+    {
+      "titulo": "EL JUGADOR",
+      "autor": "FIÓDOR DOSTOYEVSKI",
+      "sinopsis": "Novela de indudable trasfondo autobiográfico, El jugador (1866) refleja los dos grandes impulsos, el juego y la pasión amorosa, que dominaron la vida de Fiódor Dostoyevski (1821-1881).En medio de una galería de personajes desarraigados y trashumantes que deambulan por la ciudad-balneario de Wiesbaden (el «Roulettenburg» de la ficción), la patética figura de Aleksei Ivanovich personifica el goce y la angustia del tipo humano que acaba por canalizar toda su capacidad de protesta en la pasión por el juego como vía de acceso, mediante el dolor y el envilecimiento, a una libertad vorazmente deseada.",
+      "paginas": 200,
+      "editorial": "Alianza editorial",
+      "categoria_principal": "Novela",
+      "categoria_secundaria": "Psicológica"
     },
     {
       "titulo": "LO DEMÁS ES AIRE",
@@ -1345,6 +1345,15 @@
       "categoria_secundaria": "Histórica"
     },
     {
+      "titulo": "COÑOS",
+      "autor": "JUAN MANUEL DE PRADA",
+      "sinopsis": "Para quienes aún entienden que la literatura y la diversión no deben andar reñidas ha escrito Juan Manuel de Prada este libro, una pieza insólita en el panorama editorial de nuestro país que, sin duda, promoverá adhesiones feroces y exabruptos no menos feroces. Entre la narración lírica y el poema en prosa, entre el disparate y la delicadeza, entre la escritura automática y la orfebrería del idioma, coños constituye un homenaje a la mujer y a la literatura, que aspira a la celebración episódica del cuerpo femenino, a la divinización obsesiva de las mujeres a través de las palabras, y muestra al lector que la diversidad es sólo un camino hacia la unidad íntima de la mujer. Burlándose de los géneros, entremezclando lúdicamente el fragmento lírico con las memorias apócrifas, la prosa de estirpe clásica con un humor tributario de las vanguardias, Juan Manuel de Prada nos sirve, en un estilo propio, millonario de metáforas, un libro que podría adscribirse a un género nuevo o excluirse de toda adscripción.",
+      "paginas": 125,
+      "editorial": "Valdemar",
+      "categoria_principal": "Relatos",
+      "categoria_secundaria": "Erotismo"
+    },
+    {
       "titulo": "LA ANOMALÍA",
       "autor": "HERVÉ LE TELLIER",
       "sinopsis": "El 10 de marzo de 2021 los doscientos cuarenta y tres pasajeros de un avión procedente de París aterrizan en Nueva York después de atravesar una tormenta. Ya en tierra, cada uno sigue con su vida. Tres meses más tarde, y contra toda lógica, un avión idéntico, con los mismos pasajeros y la misma tripulación, aparece en el cielo de Nueva York. Nadie se explica este increíble fenómeno que va a desatar una crisis política, mediática y cientí­fica sin precedentes en la que cada uno de los pasajeros podría encontrarse cara a cara con una versión distinta de sí mismo.",
@@ -1417,15 +1426,6 @@
       "categoria_secundaria": "Comedia"
     },
     {
-      "titulo": "LOS NÁUFRAGOS DEL WAGER",
-      "autor": "DAVID GRANN",
-      "sinopsis": "El 28 de enero de 1742, treinta hombres desnutridos, apenas con vida pero con una fascinante historia que contar, arribaron a las costas de Brasil, donde fueron recibidos como héroes. Eran supervivientes del HMS Wager, un barco de la Marina Real británica que, en la guerra imperial contra España, acabó naufragando en una isla desierta cerca de la Patagonia.\n\nSeis meses más tarde, otro barco en condiciones aún peores llegó a las costas de Chile. En él solo había tres náufragos, y contaban un relato muy distinto. Al parecer, los marineros de Brasil no eran héroes, sino amotinados. Ante las múltiples acusaciones de traición y asesinato por parte de ambas facciones, se convocó un consejo de guerra en tierras británicas. El juicio fue uno de los más sonados de la época y tuvo una inusitada repercusión en los debates morales del inicio de la Ilustración.\n\nLos náufragos del Wager es un true crime y una absorbente historia de supervivencia, fruto de una exhaustiva investigación periodística pero que se lee como una novela de Conrad. Grann nos sobrecoge con su capacidad para contar una historia que tuvo lugar hace más de doscientos años: recupera el eterno debate entre la maldad y la bondad en la naturaleza humana y los pone sobre la mesa de nuestro convulso presente.",
-      "paginas": 408,
-      "editorial": "Literatura Random House",
-      "categoria_principal": "Novela",
-      "categoria_secundaria": "Histórica"
-    },
-    {
       "titulo": "VIDA, PASIÓN Y MUERTE DE FEDERICO GARCÍA LORCA (1898 - 1936)",
       "autor": "IAN GIBSON",
       "sinopsis": "Esta biografía sobre Lorca, mundialmente aclamada, enriquecida hoy con nueva información, nos ofrece las claves de uno de los genios más apasionantes y más queridos del siglo XX, un revolucionario sin carnet, que cantó al derecho del individuo a su propia vida, a su propio erotismo, a su libertad. Estar al lado de los marginados le condenó a muerte y, en el 70.º aniversario de su fusilamiento, su obra sigue más vigente que nunca. «La novela verdadera y trágica de la vida de Federico García Lorca no puede contarla ya nadie sin tener presente la aventura de indagaciones a la que ha dedicado tantos años Ian Gibson.",
@@ -1441,15 +1441,6 @@
       "paginas": 81,
       "categoria_principal": "Poesía",
       "categoria_secundaria": ""
-    },
-    {
-      "titulo": "EL JUGADOR",
-      "autor": "FIÓDOR DOSTOYEVSKI",
-      "sinopsis": "Novela de indudable trasfondo autobiográfico, El jugador (1866) refleja los dos grandes impulsos, el juego y la pasión amorosa, que dominaron la vida de Fiódor Dostoyevski (1821-1881).En medio de una galería de personajes desarraigados y trashumantes que deambulan por la ciudad-balneario de Wiesbaden (el «Roulettenburg» de la ficción), la patética figura de Aleksei Ivanovich personifica el goce y la angustia del tipo humano que acaba por canalizar toda su capacidad de protesta en la pasión por el juego como vía de acceso, mediante el dolor y el envilecimiento, a una libertad vorazmente deseada.",
-      "paginas": 200,
-      "editorial": "Alianza editorial",
-      "categoria_principal": "Novela",
-      "categoria_secundaria": "Psicológica"
     }
   ],
   "abandonados": [
@@ -1538,6 +1529,18 @@
       "categoria_secundaria": "",
       "paginas": 250,
       "editorial": "Castalia"
+    },
+    {
+      "titulo": "LOS NÁUFRAGOS DEL WAGER",
+      "autor": "DAVID GRANN",
+      "sinopsis": "El 28 de enero de 1742, treinta hombres desnutridos, apenas con vida pero con una fascinante historia que contar, arribaron a las costas de Brasil, donde fueron recibidos como héroes. Eran supervivientes del HMS Wager, un barco de la Marina Real británica que, en la guerra imperial contra España, acabó naufragando en una isla desierta cerca de la Patagonia.\n\nSeis meses más tarde, otro barco en condiciones aún peores llegó a las costas de Chile. En él solo había tres náufragos, y contaban un relato muy distinto. Al parecer, los marineros de Brasil no eran héroes, sino amotinados. Ante las múltiples acusaciones de traición y asesinato por parte de ambas facciones, se convocó un consejo de guerra en tierras británicas. El juicio fue uno de los más sonados de la época y tuvo una inusitada repercusión en los debates morales del inicio de la Ilustración.\n\nLos náufragos del Wager es un true crime y una absorbente historia de supervivencia, fruto de una exhaustiva investigación periodística pero que se lee como una novela de Conrad. Grann nos sobrecoge con su capacidad para contar una historia que tuvo lugar hace más de doscientos años: recupera el eterno debate entre la maldad y la bondad en la naturaleza humana y los pone sobre la mesa de nuestro convulso presente.",
+      "citas": "Emergemos convertidos en los héroes de nuestra propia historia; es lo que nos permite vivir con lo que hemos hecho...o no hemos hecho.",
+      "fechaInicio": "2026-11-30T22:58:58.272Z",
+      "porcentaje": 0,
+      "categoria_principal": "Novela",
+      "categoria_secundaria": "Histórica",
+      "paginas": 408,
+      "editorial": "Literatura Random House"
     }
   ],
   "categorias": {
