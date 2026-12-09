@@ -3006,6 +3006,57 @@
             display: flex;
             gap: 0.75rem;
             justify-content: flex-end;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .cita-rapida-actions .btn-dictado {
+            margin-right: auto;
+        }
+
+        .btn-dictado {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 0.85rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--secondary);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-dictado:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-dictado.listening {
+            background: color-mix(in srgb, var(--accent) 18%, var(--secondary));
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+            animation: dictadoPulse 1.4s ease-in-out infinite;
+        }
+
+        .btn-dictado .dictado-icon {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .dictado-estado {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        @keyframes dictadoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
         }
 
         /* Responsive */
@@ -3082,7 +3133,7 @@
                 <button class="btn-icon" id="importBtn">Importar</button>
                 <input type="file" id="importFile" accept=".json" style="display: none;">
                 <button class="btn-icon" id="resetBtn" title="Recargar datos desde el servidor">Resetear</button>
-                <button class="btn-icon" id="updateAppBtn" title="Forzar actualización de la app">Actualizar (v3.58)</button>
+                <button class="btn-icon" id="updateAppBtn" title="Forzar actualización de la app">Actualizar (v3.59)</button>
             </div>
         </div>
     </nav>
@@ -3111,8 +3162,11 @@
     <div class="modal-overlay" id="citaRapidaOverlay">
         <div class="cita-rapida-modal" id="citaRapidaModal">
             <h3>💡 Añadir nota</h3>
-            <textarea id="nuevaCita" placeholder="Escribe la nota...&#10;Usa Enter para versos.&#10;Las notas se separan con ---."></textarea>
+            <textarea id="nuevaCita" placeholder="Escribe la nota o usa Dictar...&#10;Usa Enter para versos.&#10;Las notas se separan con ---."></textarea>
             <div class="cita-rapida-actions">
+                <button type="button" class="btn-dictado" id="dictadoNuevaCitaBtn" onclick="toggleDictado('nuevaCita', this)" title="Dictar por voz">
+                    <span class="dictado-icon">🎤</span><span class="dictado-label">Dictar</span>
+                </button>
                 <button class="btn-icon" onclick="cerrarCitaRapida()">Cancelar</button>
                 <button class="btn-icon primary" onclick="guardarCitaRapida()">Guardar</button>
             </div>
@@ -3123,8 +3177,11 @@
     <div class="modal-overlay" id="editarNotasOverlay">
         <div class="cita-rapida-modal editar-notas" id="editarNotasModal">
             <h3>✏️ Editar notas</h3>
-            <textarea id="editarNotasTexto" placeholder="Notas o fragmentos memorables...&#10;&#10;Separa cada nota con ---&#10;Dentro de una nota, usa Enter para versos."></textarea>
+            <textarea id="editarNotasTexto" placeholder="Notas o fragmentos memorables...&#10;&#10;Separa cada nota con ---&#10;Dentro de una nota, usa Enter para versos.&#10;También puedes usar Dictar."></textarea>
             <div class="cita-rapida-actions">
+                <button type="button" class="btn-dictado" id="dictadoEditarNotasBtn" onclick="toggleDictado('editarNotasTexto', this)" title="Dictar por voz">
+                    <span class="dictado-icon">🎤</span><span class="dictado-label">Dictar</span>
+                </button>
                 <button class="btn-icon" onclick="cerrarEditarNotas()">Cancelar</button>
                 <button class="btn-icon primary" onclick="guardarEditarNotas()">Guardar</button>
             </div>
@@ -6479,8 +6536,130 @@
             });
         }
 
+        // Dictado por voz (opción adicional; el textarea sigue siendo editable a mano)
+        let reconocimientoActivo = null;
+        let dictadoBtnActivo = null;
+        let dictadoTargetId = null;
+        let dictadoBaseTexto = '';
+        let dictadoFinal = '';
+        let dictadoDetenidoPorUsuario = false;
+
+        function getSpeechRecognitionCtor() {
+            return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+        }
+
+        function actualizarBotonDictado(btn, escuchando) {
+            if (!btn) return;
+            const label = btn.querySelector('.dictado-label');
+            btn.classList.toggle('listening', !!escuchando);
+            btn.setAttribute('aria-pressed', escuchando ? 'true' : 'false');
+            if (label) label.textContent = escuchando ? 'Escuchando…' : 'Dictar';
+            btn.title = escuchando ? 'Pulsa para parar el dictado' : 'Dictar por voz';
+        }
+
+        function detenerDictado() {
+            dictadoDetenidoPorUsuario = true;
+            if (reconocimientoActivo) {
+                try { reconocimientoActivo.stop(); } catch (e) {}
+                reconocimientoActivo = null;
+            }
+            if (dictadoBtnActivo) actualizarBotonDictado(dictadoBtnActivo, false);
+            dictadoBtnActivo = null;
+            dictadoTargetId = null;
+            dictadoBaseTexto = '';
+            dictadoFinal = '';
+        }
+
+        function toggleDictado(textareaId, btn) {
+            const SpeechRecognition = getSpeechRecognitionCtor();
+            if (!SpeechRecognition) {
+                showToast('Tu navegador no soporta dictado por voz', 'error');
+                return;
+            }
+            const ta = document.getElementById(textareaId);
+            if (!ta) return;
+
+            // Si ya está dictando en este campo, parar
+            if (reconocimientoActivo && dictadoTargetId === textareaId) {
+                detenerDictado();
+                return;
+            }
+
+            // Cambiar de campo / reiniciar
+            detenerDictado();
+            dictadoDetenidoPorUsuario = false;
+            dictadoTargetId = textareaId;
+            dictadoBtnActivo = btn;
+            dictadoBaseTexto = ta.value;
+            dictadoFinal = '';
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'es-ES';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                actualizarBotonDictado(btn, true);
+            };
+
+            recognition.onresult = (event) => {
+                let interim = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const piece = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) dictadoFinal += piece;
+                    else interim += piece;
+                }
+                const base = dictadoBaseTexto || '';
+                const sep = base && !/\s$/.test(base) ? ' ' : '';
+                ta.value = base + sep + dictadoFinal + interim;
+                ta.dispatchEvent(new Event('input', { bubbles: true }));
+            };
+
+            recognition.onerror = (event) => {
+                const err = event.error || '';
+                if (err === 'not-allowed' || err === 'service-not-allowed') {
+                    showToast('Activa el permiso de micrófono para dictar', 'error');
+                } else if (err === 'no-speech') {
+                    showToast('No se detectó voz. Prueba otra vez', 'error');
+                } else if (err !== 'aborted') {
+                    showToast('Error de dictado: ' + err, 'error');
+                }
+                detenerDictado();
+            };
+
+            recognition.onend = () => {
+                // Si el motor corta solo y el usuario no lo paró, reanudar
+                if (!dictadoDetenidoPorUsuario && reconocimientoActivo === recognition) {
+                    dictadoBaseTexto = ta.value;
+                    dictadoFinal = '';
+                    try {
+                        recognition.start();
+                        return;
+                    } catch (e) {}
+                }
+                if (reconocimientoActivo === recognition) {
+                    actualizarBotonDictado(btn, false);
+                    reconocimientoActivo = null;
+                    dictadoBtnActivo = null;
+                    dictadoTargetId = null;
+                }
+            };
+
+            reconocimientoActivo = recognition;
+            try {
+                recognition.start();
+                actualizarBotonDictado(btn, true);
+                ta.focus();
+            } catch (e) {
+                showToast('No se pudo iniciar el micrófono', 'error');
+                detenerDictado();
+            }
+        }
+
         function abrirCitaRapida(index) {
             indiceCitaRapida = index;
+            detenerDictado();
             document.getElementById('nuevaCita').value = '';
             document.getElementById('citaRapidaOverlay').classList.add('visible');
             document.getElementById('citaRapidaModal').classList.add('visible');
@@ -6488,6 +6667,7 @@
         }
 
         function cerrarCitaRapida() {
+            detenerDictado();
             document.getElementById('citaRapidaOverlay').classList.remove('visible');
             document.getElementById('citaRapidaModal').classList.remove('visible');
             indiceCitaRapida = -1;
@@ -6496,6 +6676,7 @@
         function guardarCitaRapida() {
             const libro = librosLeyendo[indiceCitaRapida];
             if (!libro) return;
+            detenerDictado();
             const nuevaCita = document.getElementById('nuevaCita').value.trim();
             if (!nuevaCita) {
                 showToast('Escribe una nota', 'error');
@@ -6516,6 +6697,7 @@
         function abrirEditarNotas(index) {
             const libro = librosLeyendo[index];
             if (!libro) return;
+            detenerDictado();
             indiceEditarNotas = index;
             document.getElementById('editarNotasTexto').value = libro.citas || '';
             document.getElementById('editarNotasOverlay').classList.add('visible');
@@ -6524,6 +6706,7 @@
         }
 
         function cerrarEditarNotas() {
+            detenerDictado();
             document.getElementById('editarNotasOverlay').classList.remove('visible');
             document.getElementById('editarNotasModal').classList.remove('visible');
             indiceEditarNotas = -1;
@@ -6532,6 +6715,7 @@
         function guardarEditarNotas() {
             const libro = librosLeyendo[indiceEditarNotas];
             if (!libro) return;
+            detenerDictado();
             libro.citas = document.getElementById('editarNotasTexto').value.trim();
             saveLeyendo();
             renderLeyendo();
