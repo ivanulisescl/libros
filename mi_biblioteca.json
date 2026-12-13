@@ -1174,6 +1174,15 @@
       "categoria_secundaria": ""
     },
     {
+      "titulo": "EL VIEJO Y LA PISTOLA",
+      "autor": "DAVID GRANN",
+      "sinopsis": "La increíble historia del ladrón de bancos Forrest Tucker da título a esta colección de crímenes reales, tres relatos en los que el periodista David Grann demuestra por qué es considerado el mejor escritor de no-ficción del momento. Si «El viejo y la pistola» es la historia de un artista del atraco y la fuga carcelaria que a sus setenta y muchos años se niega a retirarse, «True Crime» sigue la retorcida investigación de un policía polaco convencido de que un novelista dejó pistas en su obra sobre un asesinato real. «El camaleón» relata cómo un impostor francés asume la identidad de un chico desaparecido en Texas y se infiltra en su familia para terminar preguntándose quién está engañando a quién.Con estos tres personajes, Grann muestra que la ficción no es la única vía para encontrar historias delirantes donde el engaño, la astucia y una innata habilidad para el crimen determinan el futuro de sus protagonistas.",
+      "paginas": 192,
+      "editorial": "Random House",
+      "categoria_principal": "Crónica",
+      "categoria_secundaria": "Negra"
+    },
+    {
       "titulo": "EL JUGADOR",
       "autor": "FIÓDOR DOSTOYEVSKI",
       "sinopsis": "Novela de indudable trasfondo autobiográfico, El jugador (1866) refleja los dos grandes impulsos, el juego y la pasión amorosa, que dominaron la vida de Fiódor Dostoyevski (1821-1881).En medio de una galería de personajes desarraigados y trashumantes que deambulan por la ciudad-balneario de Wiesbaden (el «Roulettenburg» de la ficción), la patética figura de Aleksei Ivanovich personifica el goce y la angustia del tipo humano que acaba por canalizar toda su capacidad de protesta en la pasión por el juego como vía de acceso, mediante el dolor y el envilecimiento, a una libertad vorazmente deseada.",
@@ -1441,6 +1450,15 @@
       "paginas": 81,
       "categoria_principal": "Poesía",
       "categoria_secundaria": ""
+    },
+    {
+      "titulo": "Z, LA CIUDAD PERDIDA",
+      "autor": "DAVID GRANN",
+      "sinopsis": "David Grann reconstruye en esta fascinante novela la misteriosa historia del explorador Percy Fawcett, desaparecido durante la última expedición en busca de El Dorado.\n\nDurante siglos, los europeos situaron la legendaria ciudad de El Dorado en la selva más grande y densa del mundo: la del Amazonas. La obsesión por encontrar ese paraíso dejó la jungla impenetrable sembrada de cadáveres, lo que no fue impedimento para que, en los años 20, el explorador británico Percy Fawcett se aventurara en ella en busca de la antigua civilización. Después de emprender una expedición tras otra sin éxito, en 1925 desapareció sin dejar rastro. Desde entonces, cientos de hombres han muerto o han enloquecido en el intento de seguir sus huellas.\n\nEn 2005, el prestigioso periodista de la revista The New Yorker David Grann se adentró en el «infierno verde» para averiguar qué había ocurrido allí. El resultado es una reconstrucción magistral de la aventura de Percy Fawcett, un recorrido fascinante por una de las zonas más exuberantes y misteriosas del planeta, una investigación exhaustiva y absorbente que da voz a los que vieron a Fawcett por última vez en vida y que nos contagia su obstinación por encontrar El Dorado, ese misterio arraigado en el corazón de la selva que mató a todo aquel que soñó con verlo.",
+      "paginas": 416,
+      "editorial": "Random house",
+      "categoria_principal": "Crónica",
+      "categoria_secundaria": "Histórica"
     }
   ],
   "abandonados": [
